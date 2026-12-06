@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Işjeň Hyzmat | Dükanlar we kafeler üçin web sahypalar</title>
+<style>
+:root{--bg:#07050d;--panel:#110c1c;--line:#2a1f40;--text:#f4f0fb;--muted:#a99fc0;--accent:#9a4dff;--accent2:#c79bff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){--bg:#07050d}
+:root[data-theme="dark"]{--bg:#07050d}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(7,5,13,.94);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.brand svg{height:34px;width:auto}
+.btn{display:inline-block;border:0;background:var(--accent);color:#fff;font-weight:600;padding:13px 24px;border-radius:999px;transition:background .2s}
+.btn:hover{background:#8433f0}
+.btn.sm{padding:9px 16px;font-size:14px}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent2);background:transparent}
+.hero{padding:68px 0 40px;background:radial-gradient(640px 300px at 12% 0%,rgba(120,50,230,.28),transparent 70%)}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em;max-width:16ch}
+h1 em{font-style:normal;color:var(--accent2)}
+.lead{color:var(--muted);font-size:18px;max-width:50ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 28px;max-width:56ch}
+section{padding:48px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+/* live demo */
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;max-width:860px}
+.tabs{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line)}
+.tab{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:600;font-size:14px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.dbody{display:grid;grid-template-columns:1.5fr 1fr;gap:0}
+.items{padding:16px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-content:start}
+.item{background:#171028;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pic{height:64px;border-radius:9px;background:#2a1f48;display:grid;place-items:center;font-size:32px}
+.item b{font-size:15px}
+.item .pr{color:var(--accent2);font-size:14px}
+.add{margin-top:auto;background:transparent;border:1px solid #4b2f7e;border-radius:999px;padding:7px;font-size:13px;font-weight:600}
+.add:hover{background:#2a1f48}
+.cart{border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;min-height:260px;position:relative}
+.cart h3{margin:0;font-size:17px}
+.lines{display:grid;gap:8px;font-size:14px;flex:1;align-content:start}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:24px;height:24px;border-radius:50%;border:1px solid #4b2f7e;background:transparent;line-height:1}
+.empty{color:var(--muted);font-size:14px}
+.total{display:flex;justify-content:space-between;font-weight:700;border-top:1px dashed var(--line);padding-top:10px}
+.send:disabled{opacity:.4;cursor:default}
+.done{position:absolute;inset:0;background:var(--panel);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
+.done.on{display:flex}
+.chk{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.chk svg{width:34px;height:34px}
+.note{color:var(--muted);font-size:14px;margin-top:14px}
+@media (max-width:700px){.dbody{grid-template-columns:1fr}.cart{border-left:0;border-top:1px solid var(--line)}}
+/* prices */
+.prices{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:720px}
+.price{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.price.main{border-color:#6b3fc0;background:linear-gradient(135deg,#1b1032,#110c1c)}
+.price h3{margin:0 0 10px;font-size:17px;color:var(--muted);font-weight:600}
+.amt{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.amt small{font-size:18px;font-weight:600;color:var(--muted);margin-left:6px}
+.price p{margin:12px 0 0;color:var(--muted);font-size:15px}
+.final{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:44px 20px;margin:20px 0 48px}
+.final p{color:var(--muted);margin:0 auto 22px;max-width:46ch}
+footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5a2bd9"/><stop offset="1" stop-color="#b56cff"/></linearGradient>
+<symbol id="logo" viewBox="0 0 120 100"><path d="M10 28 L38 12 L38 62 L10 78Z" fill="#f4f0fb"/><path d="M82 38 L110 22 L110 72 L82 88Z" fill="#f4f0fb"/><path d="M6 72 C30 62 50 60 68 44 C86 29 98 16 114 6 C118 26 104 46 84 60 C62 76 38 86 14 92 C8 90 4 82 6 72Z" fill="url(#g)"/></symbol>
+</defs></svg>
+
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#logo"/></svg>Işjeň Hyzmat</a>
+  <a class="btn sm" href="https://ig.me/m/ishjen_hyzmat" target="_blank" rel="noopener">Ýazmak</a>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <h1>Dükanlar we kafeler üçin <em>web sahypalar</em></h1>
+  <p class="lead">Biznesiňizi onlaýna çykarýarys. Müşderi menýudan ýa-da katalogdan saýlaýar, sebet ýygnaýar we sargydy iberýär. Sargyt siziň Telegram sahypaňyza derrew barýar.</p>
+  <div class="cta">
+    <a class="btn" href="#mysal">Sahypany synap gör</a>
+    <a class="btn ghost" href="#bahalar">Bahalar</a>
+  </div>
+</div>
+
+<section id="mysal"><div class="wrap">
+  <h2>Şeýle sahypa sizde hem bolar</h2>
+  <p class="sub">Aşakda hakyky sahypa ýaly işleýän mysal. Harytlary sebede goşuň we sargydy iberiň.</p>
+  <div class="demo">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-cafe" aria-selected="true">Kafe</button>
+      <button class="tab" role="tab" id="t-shop" aria-selected="false">Dükan</button>
+    </div>
+    <div class="dbody">
+      <div class="items" id="items"></div>
+      <div class="cart">
+        <h3>Sebet</h3>
+        <div class="lines" id="lines"></div>
+        <div class="total"><span>Jemi</span><span id="sum">0 manat</span></div>
+        <button class="btn send" id="send" disabled>Sargydy ibermek</button>
+        <div class="done" id="done" role="status">
+          <div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
+          <b>Sargyt iberildi</b>
+          <span class="empty">Sag boluň, siziň sargydyňyz kabul edildi.</span>
+          <button class="btn ghost sm" id="again">Täzeden synap gör</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Bu mysal. Atlar we bahalar çaklama, siziň sahypaňyzda öz maglumatlaryňyz bolar.</p>
+</div></section>
+
+<section id="hyzmatlar"><div class="wrap">
+  <h2>Hyzmatlarymyz</h2>
+  <p class="sub">Kiçi biznesden başlap, uly mümkinçiliklere çenli.</p>
+  <div class="grid">
+    <div class="card"><h3>Kafe üçin web sahypa</h3><p>Menýu, suratlar, salgy we iş wagty. Müşderi telefondan sargyt edýär.</p></div>
+    <div class="card"><h3>Dükan üçin web sahypa</h3><p>Harytlar katalogy, bahalar we aragatnaşyk. Müşderi islän harydyny aňsat tapýar.</p></div>
+    <div class="card"><h3>Internet dükan</h3><p>Sebet we sargyt kabul etmek. Dükanyňyz 24/7 işleýär.</p></div>
+    <div class="card"><h3>Instagram dükan</h3><p>Instagram sahypaňyzy satuw gurallyna öwürýäris.</p></div>
+  </div>
+</div></section>
+
+<section id="bahalar"><div class="wrap">
+  <h2>Bahalar</h2>
+  <p class="sub">Düşnükli we açyk bahalar.</p>
+  <div class="prices">
+    <div class="price main"><h3>Sahypa döretmek</h3><div class="amt">200<small>manat</small></div><p>Diňe sahypany döretmek üçin, bir gezek töleg.</p></div>
+    <div class="price"><h3>Aýlyk hyzmat</h3><div class="amt">100<small>manat / aý</small></div><p>Her aý abuna görnüşinde.</p></div>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="final">
+  <h2>Sahypa döredeliň</h2>
+  <p>Instagram-da bize ýazyň, biz size gysga wagtda jogap bereris.</p>
+  <a class="btn" href="https://ig.me/m/ishjen_hyzmat" target="_blank" rel="noopener">Instagram-da ýazmak</a>
+</div></div>
+</main>
+
+<footer><div class="wrap foot">
+  <span>© 2026 Işjeň Hyzmat</span>
+  <a href="https://instagram.com/ishjen_hyzmat" target="_blank" rel="noopener">Instagram: @ishjen_hyzmat</a>
+</div></footer>
+
+<script>
+var DATA={
+ cafe:[["☕","Latte",25],["🍔","Burger",45],["🍰","Çizkeýk",30],["🥗","Salat",35],["🍕","Pissa",60],["🍵","Çaý",10]],
+ shop:[["👟","Krossowka",320],["👕","Futbolka",90],["🎧","Gulaklyk",150],["🎒","Ryukzak",180],["⌚","Sagat",250],["🧢","Kepka",45]]
+};
+var cur="cafe",cart={};
+var itemsEl=document.getElementById("items"),linesEl=document.getElementById("lines"),sumEl=document.getElementById("sum"),sendEl=document.getElementById("send"),doneEl=document.getElementById("done");
+function drawItems(){
+ itemsEl.textContent="";
+ DATA[cur].forEach(function(it,i){
+  var d=document.createElement("div");d.className="item";
+  var p=document.createElement("div");p.className="pic";p.textContent=it[0];
+  var n=document.createElement("b");n.textContent=it[1];
+  var pr=document.createElement("span");pr.className="pr";pr.textContent=it[2]+" manat";
+  var b=document.createElement("button");b.className="add";b.textContent="Goşmak";
+  b.onclick=function(){cart[i]=(cart[i]||0)+1;drawCart()};
+  d.append(p,n,pr,b);itemsEl.appendChild(d);
+ });
+}
+function drawCart(){
+ linesEl.textContent="";var total=0,count=0;
+ Object.keys(cart).forEach(function(k){
+  var q=cart[k];if(!q)return;var it=DATA[cur][k];total+=it[2]*q;count+=q;
+  var l=document.createElement("div");l.className="line";
+  var nm=document.createElement("span");nm.textContent=it[1];
+  var qq=document.createElement("div");qq.className="q";
+  var m=document.createElement("button");m.textContent="−";m.setAttribute("aria-label","Azaltmak");
+  m.onclick=function(){cart[k]--;drawCart()};
+  var c=document.createElement("span");c.textContent=q;
+  var pl=document.createElement("button");pl.textContent="+";pl.setAttribute("aria-label","Köpeltmek");
+  pl.onclick=function(){cart[k]++;drawCart()};
+  qq.append(m,c,pl);l.append(nm,qq);linesEl.appendChild(l);
+ });
+ if(!count){var e=document.createElement("span");e.className="empty";e.textContent="Sebet boş. Haryt goşuň.";linesEl.appendChild(e)}
+ sumEl.textContent=total+" manat";sendEl.disabled=!count;
+}
+function setTab(t){
+ cur=t;cart={};
+ document.getElementById("t-cafe").setAttribute("aria-selected",t==="cafe");
+ document.getElementById("t-shop").setAttribute("aria-selected",t==="shop");
+ doneEl.classList.remove("on");drawItems();drawCart();
+}
+document.getElementById("t-cafe").onclick=function(){setTab("cafe")};
+document.getElementById("t-shop").onclick=function(){setTab("shop")};
+sendEl.onclick=function(){doneEl.classList.add("on")};
+document.getElementById("again").onclick=function(){setTab(cur)};
+drawItems();drawCart();
+</script>
+</body>
+</html>
